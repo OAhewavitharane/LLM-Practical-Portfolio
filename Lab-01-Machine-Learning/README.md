@@ -3,6 +3,7 @@
 ## Laboratory session
 
 Lab 01, text preprocessing, Bag of Words and machine learning.
+
 I cleaned short review sentences, turned them into word counts, and trained two models to tell positive reviews from negative ones. All the code and outputs are in [Lab01_Sentiment_Analysis.ipynb](notebook/Lab01_Sentiment_Analysis.ipynb).
 
 ## Objective

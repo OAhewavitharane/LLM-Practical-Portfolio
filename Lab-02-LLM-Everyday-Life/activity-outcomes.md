@@ -56,8 +56,6 @@ Made with Claude from the feature list above.
 
 ## Presentation script
 
-About 2 and a half minutes read out at a normal pace.
-
 > Hi, I'm Oshani, and I did Group 1, the forgetful student.
 >
 > Everyone here has probably done this. You get to a computer lab and your charger is at home, or you walk out and leave your USB drive in the PC. I asked an LLM why this happens, and two of its reasons stood out: we rush between classes, and we leave without checking because we assume everything is packed. Both happen at the moment you walk out of a room.

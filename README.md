@@ -1,6 +1,8 @@
 # LLM Practical Portfolio
 
-PUSL3205 Large Language Models and Generative AI, practical portfolio of Oshani Hewavitharane.
+Module: PUSL3205 – Large Language Models and Generative AI
+Student Name: Hewavitharane O.A
+Student ID: 10965233
 
 This repository has my work from the six lab sessions, in order. They start with a sentiment classifier built from word counts, then a Transformer written from scratch, and end with an agent that uses tools, memory, a RAG search and Google Calendar. Each lab has its own folder, and each folder's README follows the same six sections: laboratory session, objective, tasks and implementation, results and evidence, observations, and learning outcomes.
 

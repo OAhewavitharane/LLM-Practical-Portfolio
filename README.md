@@ -10,9 +10,9 @@ What I took from the module as a whole is in [Final-Reflection.md](Final-Reflect
 
 | Lab | What I did | Main tools | Result |
 |---|---|---|---|
-| [01 Machine learning](Lab-01-Machine-Learning) | Cleaned 3,000 review sentences, turned them into Bag of Words counts and trained two sentiment classifiers | pandas, NLTK, scikit-learn | 82.33% accuracy with Logistic Regression; "not bad" still came out negative |
+| [01 Machine learning](Lab-01-Machine-Learning) | Cleaned 3,000 review sentences, turned them into Bag of Words counts and TF-IDF weights, and trained two sentiment classifiers on each | pandas, NLTK, scikit-learn | 83.17% accuracy with TF-IDF and Logistic Regression (82.33% with Bag of Words); "not bad" still came out negative |
 | [02 LLMs in everyday life](Lab-02-LLM-Everyday-Life) | Used an LLM as a product-development partner for Group 1, The Forgetful Student | Microsoft Copilot, Claude | PackSync, a timetable app with Bluetooth tags, with a product photo and app screens |
-| [03 Tiny Transformer](Lab-03-Tiny-Transformer) | Wrote a character-level Transformer from its parts and trained it on TinyStories | PyTorch | 113,096 parameters, perplexity 4.14; layer and head experiments |
+| [03 Tiny Transformer](Lab-03-Tiny-Transformer) | Wrote a character-level Transformer from its parts, trained it on TinyStories and gave it a Gradio chat window | PyTorch, Gradio | 113,096 parameters, perplexity 4.14; layer and head experiments |
 | [04 Fine-tuning](Lab-04-Fine-Tune) | Fine-tuned Qwen2.5-0.5B-Instruct with QLoRA on 30 student-support Q&A pairs | transformers, PEFT, TRL, bitsandbytes (Colab T4) | 0.22% of the parameters trained in 42 seconds; answers went from about 100 words to one sentence |
 | [05 RAG pipeline](Lab-05-RAG-Pipeline) | Built a local assistant that answers from university PDFs and PDFs the user uploads, then compared three chunking methods | Ollama, ChromaDB, Streamlit | Answers from the NSBM guide; parent-child retrieval was the only method that got all 15 modules into the context |
 | [06 AI agents](Lab-06-AI-Agents) | Built an agent with Windows tools, SQLite memory, the Lab 5 RAG as a tool and Google Calendar | LangChain, Ollama, SQLite, Google Calendar API | Right tool for all six test queries; remembers facts after a restart |
@@ -35,6 +35,7 @@ LLM-Practical-Portfolio/
 │   └── screenshots/
 ├── Lab-03-Tiny-Transformer/
 │   ├── README.md
+│   ├── chat_window.py
 │   ├── notebooks/
 │   └── results/
 ├── Lab-04-Fine-Tune/
@@ -57,7 +58,7 @@ I did Lab 2 on my own, so it has no `group-activity` folder. Its outcomes are in
 
 ## Running the code
 
-- Labs 1, 3, 5 and 6 ran on my Windows 11 laptop in VS Code, with Python 3.14.6 in a `.venv` at the top of the repository. Labs 3, 5 and 6 ran on the CPU.
+- Labs 1, 3, 5 and 6 ran on my Windows 11 laptop. Labs 1 and 3 are Jupyter notebooks that ran on my main Python install, and Lab 3's chat window runs with that same Python. Labs 5 and 6 ran in a `.venv` at the top of the repository, with Python 3.14.6. Labs 3, 5 and 6 ran on the CPU.
 - Lab 4 runs in Google Colab on a T4 GPU, because 4-bit loading with `bitsandbytes` needs an NVIDIA GPU.
 - Labs 5 and 6 need [Ollama](https://ollama.com) with `llama3.2:3b` and `qwen3-embedding:0.6b`, and their scripts are run from the top folder of the repository. Each of these folders has a `requirements.txt`.
 

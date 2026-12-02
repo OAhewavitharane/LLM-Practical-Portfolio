@@ -4,7 +4,7 @@ The six labs went from counting words to building an agent that searches documen
 
 ## From word counts to attention
 
-In Lab 1 my Bag of Words models reached about 82% accuracy on 3,000 review sentences, and Logistic Regression and the SVM were only 2 test reviews apart. The numbers looked fine until I typed in my own sentences. "This movie was not bad" came out negative, because Bag of Words only counts words and ignores their order, so "not bad" is just "not" plus "bad".
+In Lab 1 my Bag of Words models reached about 82% accuracy on 3,000 review sentences, and Logistic Regression and the SVM were only 2 test reviews apart. The numbers looked fine until I typed in my own sentences. "This movie was not bad" came out negative, because Bag of Words only counts words and ignores their order, so "not bad" is just "not" plus "bad". Switching to TF-IDF, which gives less weight to words found in almost every review, only added about one point (83.17% with Logistic Regression), and it got "not bad" wrong too.
 
 Lab 3 was the answer to that. Writing the Transformer myself, one class at a time, showed me where word order comes back in. Position embeddings give the model the order of the characters, and masked self-attention lets each position look at everything before it. My tiny model only had 113,096 parameters and a 64-character window, so it learned what the stories look like (capital letters, names, "Once upon a time") but not grammar or meaning. After seeing that, the size of real LLMs made more sense to me. The layer and head experiments also showed the trade-off in practice: 4 layers gave a lower loss than 1, but took more than three times as long to train.
 
@@ -38,7 +38,7 @@ Generated output can also look finished and still be wrong. The product photo in
 
 ## Tools and skills
 
-By the end of the module I had used pandas, scikit-learn, PyTorch, Hugging Face `datasets` and `transformers`, PEFT and TRL, `bitsandbytes`, Ollama, ChromaDB, Streamlit, LangChain, SQLite and the Google Calendar API. Some of the hardest problems had nothing to do with the models:
+By the end of the module I had used pandas, scikit-learn, PyTorch, Hugging Face `datasets` and `transformers`, PEFT and TRL, `bitsandbytes`, Ollama, ChromaDB, Streamlit, Gradio, LangChain, SQLite and the Google Calendar API. Some of the hardest problems had nothing to do with the models:
 
 - Getting Lab 4 to train on a T4 meant learning that the GPU has no bfloat16, and loading the model in float32 instead.
 - Lab 6 needed a full OAuth setup, because an API key can't reach a private calendar.

@@ -3,7 +3,7 @@
 ## Laboratory session
 
 Lab 03, Transformer language models.
-I built a small character-level Transformer in PyTorch from its parts, trained it to predict the next character of children's stories, and used it to write new stories. All the code and outputs are in [Lab03_Tiny_Transformer.ipynb](notebooks/Lab03_Tiny_Transformer.ipynb). The files it saves are in [results](results).
+I built a small character-level Transformer in PyTorch from its parts, trained it to predict the next character of children's stories, and used it to write new stories. All the code and outputs are in [Lab03_Tiny_Transformer.ipynb](notebooks/Lab03_Tiny_Transformer.ipynb). The files it saves are in [results](results). For the sheet's optional task I also gave the saved model a Gradio chat window, in [chat_window.py](chat_window.py).
 
 ## Objective
 
@@ -76,6 +76,19 @@ Five settings, each trained from scratch for 1 epoch with the same seed and text
 ### Task 11: save the model
 
 `torch.save(model.state_dict(), ...)` saves the weights. The config file saves the settings and the list of 72 characters, which is needed to turn the model's output numbers back into text. I loaded both into a new model and checked it writes exactly the same text as the original with the same seed.
+
+### Optional task: chat window with Gradio
+
+`chat_window.py` loads the saved weights and character list from `results/`, so it needs no training and no notebook. The model classes are copied from the notebook, because the saved weights only fit that exact structure. `gr.ChatInterface` gives the chat box: my message is the start of a story, and the reply is the story the model writes from it, using the same sampling loop as Task 9. Two sliders set how many characters to add (50 to 500) and the temperature (0.1 to 1.5). Characters the model never saw in training, like emoji or curly quotes, are skipped, because they have no number in its vocabulary.
+
+To run it from the top folder of the repository, with the same Python that has PyTorch (I used Gradio 6.33.0):
+
+```powershell
+pip install gradio
+python Lab-03-Tiny-Transformer\chat_window.py
+```
+
+Then open http://127.0.0.1:7860 in a browser. Ctrl+C stops it.
 
 ## Results and evidence
 
@@ -153,6 +166,12 @@ The 4-layer model's text: "Once upon a time lit in she pick. The caromy thes ves
 
 [tiny_transformer.pth](results/tiny_transformer.pth) (606 KB) and [tiny_transformer_config.json](results/tiny_transformer_config.json). The reloaded model printed "Same text as the original model: True".
 
+### Chat window
+
+The saved model in the Gradio chat window, answering "Once upon a time":
+
+![Gradio chat window](results/chat_window.png)
+
 ## Discussion: mechanisms that improve performance
 
 The lab sheet asks which mechanisms improve performance. These are the ones in my model, and what each one does:
@@ -182,6 +201,7 @@ Bigger language models also use subword tokenizers instead of single characters,
 8. More layers lowered the loss after 1 epoch (1.998 → 1.929 → 1.824 for 1, 2 and 4 layers) but cost time (41 s → 136 s) and parameters (63,304 → 212,680).
 9. More heads made it worse here: 1 head scored 1.889 and 8 heads 1.985, with the same number of parameters. The 64 embedding numbers are split between the heads, so 8 heads have only 8 numbers each. One epoch is short, and this could change with longer training. The single head was also the fastest, because my heads run one after another in a Python loop.
 10. Training on the CPU was slow: 415 seconds for 5 epochs, with the laptop on battery.
+11. The chat window works, but the model isn't a chatbot. It can only carry on the text it's given, so the "reply" is my message plus about 300 more characters, and it has no idea of a question or an answer. For "Once upon a time" it wrote "Once upon a time, he color prike in in the saw a flow. Tom he was a little girl up in the face was groundby." It calls Tom "he" and "a little girl" in the same sentence, which shows again that it copies the look of the stories without tracking meaning. The chat window sets no seed, so each try gives a different story.
 
 ## Learning outcomes
 
@@ -192,3 +212,4 @@ Bigger language models also use subword tokenizers instead of single characters,
 - I can generate text by sampling, and I saw how temperature changes it.
 - Changing layers and heads showed me the trade-off between model size, training time and loss.
 - I learned that a saved model also needs its tokenizer (here, the character list) to be useful again.
+- I can load a saved PyTorch model in a separate script and put a simple chat window on it with Gradio.

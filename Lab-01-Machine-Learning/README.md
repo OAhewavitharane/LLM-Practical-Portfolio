@@ -2,13 +2,13 @@
 
 ## Laboratory session
 
-Lab 01, text preprocessing, Bag of Words and machine learning.
+Lab 01, text preprocessing, Bag of Words, TF-IDF and machine learning.
 
-I cleaned short review sentences, turned them into word counts, and trained two models to tell positive reviews from negative ones. All the code and outputs are in [Lab01_Sentiment_Analysis.ipynb](notebook/Lab01_Sentiment_Analysis.ipynb).
+I cleaned short review sentences, turned them into word counts and TF-IDF weights, and trained two models on each to tell positive reviews from negative ones. All the code and outputs are in [Lab01_Sentiment_Analysis.ipynb](notebook/Lab01_Sentiment_Analysis.ipynb).
 
 ## Objective
 
-Practise the basic NLP steps on a real dataset: preprocess the text, explore it, build a Bag of Words representation, train a classifier and measure how well it works.
+Practise the basic NLP steps on a real dataset: preprocess the text, explore it, build Bag of Words and TF-IDF representations, train classifiers and measure how well they work.
 
 ### Dataset
 
@@ -20,7 +20,7 @@ The dataset is licensed under CC BY 4.0. It comes from: D. Kotzias, M. Denil, N.
 
 ### Setup
 
-I used VS Code with a Jupyter notebook on Python 3.14.6. The libraries are pandas, NLTK, scikit-learn, Matplotlib and Seaborn, installed with `%pip` in the first cell. The notebook reads the data from `../data/`, so it has to run from the `notebook` folder, which is what VS Code does by default.
+I first ran the notebook in VS Code on Python 3.14.6. When I added the TF-IDF cells, VS Code wouldn't open, so I ran the whole notebook again from the start in Jupyter Notebook in the browser, on Python 3.13.9. The Bag of Words results came out exactly the same. The libraries are pandas, NLTK, scikit-learn, Matplotlib and Seaborn, installed with `%pip` in the first cell. The notebook reads the data from `../data/`, so it has to run from the `notebook` folder, which is what VS Code and Jupyter both do by default.
 
 ### Task 1: load the dataset
 
@@ -46,21 +46,23 @@ I showed examples of positive reviews (`sentiment == 1`) and negative reviews (`
 
 `train_test_split` with `test_size=0.2` and `random_state=42`, so the split is the same every time I run it.
 
-### Task 5: Bag of Words
+### Task 5: Bag of Words and TF-IDF
 
 `CountVectorizer` turns each review into a count of every word in the vocabulary. I fitted it on the training set only and then used it to transform the test set, so words that appear only in the test set don't end up in the vocabulary.
 
+The lab's topic is TF-IDF, so I also made a TF-IDF version with `TfidfVectorizer`, fitted the same way. TF-IDF multiplies each word's count in a review by its inverse document frequency (idf), which is lower for words that appear in many reviews, and then scales each review's vector to length 1. So "the" (idf 1.82) counts for much less than "terrible" (idf 5.65). I printed the weights of the first training review to see this.
+
 ### Task 6: train the models
 
-The lab sheet says "SVM, Logistic Regression etc.", so I trained both: `LogisticRegression(max_iter=1000)` and `LinearSVC()`.
+The lab sheet says "SVM, Logistic Regression etc.", so I trained both: `LogisticRegression(max_iter=1000)` and `LinearSVC()`, first on the Bag of Words counts and then on the TF-IDF weights, which makes four models.
 
 ### Task 7: evaluate
 
-Accuracy, precision, recall and F1 from `sklearn.metrics`, for both models. For Logistic Regression I also drew a confusion matrix as a Seaborn heatmap.
+Accuracy, precision, recall and F1 from `sklearn.metrics`. For the Bag of Words Logistic Regression I also drew a confusion matrix as a Seaborn heatmap. At the end, a pandas table puts all four models side by side on the same 600 test reviews.
 
 ### Task 8: test new sentences
 
-A new sentence goes through the same cleaning steps, then `bow_convertor.transform()`, then `model.predict()`. I tested one sentence of my own, then five more, including two with "not".
+A new sentence goes through the same cleaning steps, then `bow_convertor.transform()`, then `model.predict()`. I tested one sentence of my own, then five more, including two with "not". Then I ran the same six sentences through the TF-IDF Logistic Regression model.
 
 ## Results and evidence
 
@@ -73,7 +75,7 @@ A new sentence goes through the same cleaning steps, then `bow_convertor.transfo
 | Yelp | 1,000 | 500 | 500 |
 | **Total** | **3,000** | **1,500** | **1,500** |
 
-The split gave 2,400 training and 600 test reviews, and the Bag of Words vocabulary has 4,512 words.
+The split gave 2,400 training and 600 test reviews, and the vocabulary has 4,512 words, the same for Bag of Words and TF-IDF.
 
 ![loading the three files](screenshots/01a-load-dataset.png)
 
@@ -105,10 +107,12 @@ After removing NLTK's stopwords:
 
 ### Model results
 
-| Model | Accuracy | Precision | Recall | F1 |
-|---|---:|---:|---:|---:|
-| Logistic Regression | 82.33% | 82.61% | 82.06% | 82.33% |
-| Linear SVM | 82.00% | 81.43% | 83.06% | 82.24% |
+| Features | Model | Accuracy | Precision | Recall | F1 |
+|---|---|---:|---:|---:|---:|
+| Bag of Words | Logistic Regression | 82.33% | 82.61% | 82.06% | 82.33% |
+| Bag of Words | Linear SVM | 82.00% | 81.43% | 83.06% | 82.24% |
+| TF-IDF | Logistic Regression | 83.17% | 83.56% | 82.72% | 83.14% |
+| TF-IDF | Linear SVM | 83.00% | 82.41% | 84.05% | 83.22% |
 
 ![Logistic Regression scores](screenshots/07-logistic-regression-scores.png)
 
@@ -118,18 +122,32 @@ The Logistic Regression confusion matrix: 494 of the 600 test reviews are right.
 
 ![confusion matrix](screenshots/09-confusion-matrix.png)
 
+### TF-IDF
+
+The weights for the first training review, "obviously they have a terrible customer service so you get what you pay for", with the idf of "the" and "terrible":
+
+![TF-IDF weights of one review](screenshots/11-tfidf-weights.png)
+
+All four models on the same test reviews:
+
+![Bag of Words and TF-IDF comparison](screenshots/12-tfidf-comparison.png)
+
 ### New sentences
 
-| Sentence | Prediction | Correct? |
-|---|---|---|
-| I am happy with this product and it is really good | Positive | Yes |
-| The food was cold and the service was terrible | Negative | Yes |
-| The battery died after two days | Negative | Yes |
-| This phone is not good | Negative | Yes |
-| This movie was not bad | Negative | No |
-| Not bad at all, I would buy it again | Negative | No |
+| Sentence | Bag of Words | TF-IDF | Correct? |
+|---|---|---|---|
+| I am happy with this product and it is really good | Positive | Positive | Yes |
+| The food was cold and the service was terrible | Negative | Negative | Yes |
+| The battery died after two days | Negative | Negative | Yes |
+| This phone is not good | Negative | Negative | Yes |
+| This movie was not bad | Negative | Negative | No |
+| Not bad at all, I would buy it again | Negative | Negative | No |
+
+Both use Logistic Regression.
 
 ![new sentence tests](screenshots/10-new-sentence-tests.png)
+
+![new sentence tests with TF-IDF](screenshots/13-tfidf-new-sentences.png)
 
 ## Observations
 
@@ -140,6 +158,9 @@ The Logistic Regression confusion matrix: 494 of the 600 test reviews are right.
 5. Logistic Regression and the SVM scored almost the same. The SVM found a few more positive reviews (higher recall) but also called more negative reviews positive (lower precision). With 600 test reviews, the 0.33-point gap in accuracy is 2 reviews, so I wouldn't call either model better.
 6. The model can't handle "not bad". It called "This movie was not bad" and "Not bad at all, I would buy it again" negative. Bag of Words counts words and ignores their order, so "not bad" is just "not" plus "bad", and both words mostly appear in negative reviews. "This phone is not good" was right, but for the same reason: "not" pushed it towards negative.
 7. "The battery died after two days" was predicted negative although it has no word like "bad" or "terrible". The model learned from the training data that words like "died" lean negative.
+8. TF-IDF did a little better than Bag of Words. Logistic Regression went from 82.33% to 83.17%, which is 5 more of the 600 test reviews right (499 instead of 494), and the SVM went from 82.00% to 83.00%, 6 more. Precision and recall both went up. As with observation 5, the gap is only a handful of reviews.
+9. In the first review the highest TF-IDF weight went to "you" (0.416), not "terrible" (0.305), because "you" appears twice ("so you get what you pay for"). TF-IDF says how much a word stands out in a review compared with the other reviews, not whether it is positive or negative. The model learns that from the labels.
+10. TF-IDF still got both "not bad" sentences wrong. It changes how much each word counts, but like Bag of Words it ignores word order, so "not bad" is still "not" plus "bad".
 
 ## Learning outcomes
 
@@ -147,5 +168,6 @@ The Logistic Regression confusion matrix: 494 of the 600 test reviews are right.
 - I can clean text with lowercase, a regular expression and whitespace removal, and keep the original next to the cleaned version.
 - I can explore text with word counts, and I learned that stopwords have to be removed before the counts say anything about sentiment.
 - I understand Bag of Words: each review becomes a vector of word counts, and the vectorizer is fitted on training data only.
+- I understand TF-IDF: each count is multiplied by the word's idf, so words found in almost every review count for less. On this data it gave about one point more accuracy than plain counts.
 - I can train Logistic Regression and an SVM with scikit-learn and compare them with accuracy, precision, recall, F1 and a confusion matrix.
-- Testing my own sentences showed the main limit of Bag of Words: it ignores word order, so negation like "not bad" goes wrong.
+- Testing my own sentences showed the main limit of Bag of Words and TF-IDF: both ignore word order, so negation like "not bad" goes wrong.

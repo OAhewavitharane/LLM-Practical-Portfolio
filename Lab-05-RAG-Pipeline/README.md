@@ -228,6 +228,10 @@ For this guide, parent-child retrieval worked best, because a full page keeps ta
 
 ![three methods side by side](group-activity/screenshots/03-compare-app.png)
 
+With "What the model was given" opened for the same question: fixed-size (left) got the opening pages of the guide, section-based (middle) got the Research Project description and the programme rules, and parent-child (right) got the programme structure page with the module table.
+
+![the context each method sent to the model](group-activity/screenshots/04-section-context.png)
+
 ### Limitations
 
 - 14 questions from one document, and each method ran once.

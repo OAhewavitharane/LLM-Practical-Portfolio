@@ -63,7 +63,7 @@ I did Lab 2 on my own, so it has no `group-activity` folder. Its outcomes are in
 
 ## Running the code
 
-- Labs 1, 3, 5 and 6 ran on my Windows 11 laptop. Labs 1 and 3 are Jupyter notebooks that ran on my main Python install, not the `.venv`. Lab 3's chat window runs with any Python that has PyTorch and Gradio. Labs 5 and 6 ran in a `.venv` at the top of the repository, with Python 3.14.6. Labs 3, 5 and 6 ran on the CPU.
+- Labs 1, 3, 5 and 6 ran on my Windows 11 laptop using vs code and powershell. Labs 1 and 3 are Jupyter notebooks that ran on my main Python install, not the `.venv`. Lab 3's chat window runs with any Python that has PyTorch and Gradio. Labs 5 and 6 ran in a `.venv` at the top of the repository, with Python 3.14.6. Labs 3, 5 and 6 ran on the CPU.
 - Lab 4 runs in Google Colab on a T4 GPU, because 4-bit loading with `bitsandbytes` needs an NVIDIA GPU.
 - Labs 5 and 6 need [Ollama](https://ollama.com) with `llama3.2:3b` and `qwen3-embedding:0.6b`, and their scripts are run from the top folder of the repository. Each of these folders has a `requirements.txt`.
 
